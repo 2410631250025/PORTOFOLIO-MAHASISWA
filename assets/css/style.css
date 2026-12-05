@@ -1,0 +1,59 @@
+:root {
+    --bg-primary: #e9ebd9;
+    --sidebar-bg: #e4e6cd;
+    --content-bg: #e9ebd9;
+    --text-color: #2c3220;
+    --accent-color: #7d8c6b;
+    --accent-dark: #4b553d;
+    --card-bg: #8c9a7d;
+    --card-light: #bac4a8;
+    --card-tall: #9ba88d;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+body { background-color: var(--bg-primary); color: var(--text-color); display: flex; height: 100vh; overflow: hidden; }
+
+/* Struktur Utama Workspace */
+.sidebar { width: 280px; background-color: var(--sidebar-bg); padding: 30px 20px; display: flex; flex-direction: column; border-right: 1px solid rgba(0,0,0,0.05); }
+.main-wrapper { flex: 1; display: flex; flex-direction: column; height: 100vh; }
+.content-body { flex: 1; padding: 0 40px 40px 40px; overflow-y: auto; background-color: var(--bg-primary); }
+
+/* Komponen Sidebar UI */
+.brand { display: flex; align-items: center; gap: 10px; font-weight: bold; font-size: 15px; color: var(--accent-dark); margin-bottom: 30px; text-transform: uppercase; }
+.profile-box { text-align: center; margin-bottom: 35px; display: flex; flex-direction: column; align-items: center; }
+.profile-box img { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; background: #bbb; margin-bottom: 12px; border: 3px solid white; }
+.profile-box h4 { font-size: 16px; color: var(--accent-dark); font-weight: 700; }
+.profile-box span { font-size: 11px; opacity: 0.7; font-weight: 600; text-transform: uppercase; }
+
+.nav-menu { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.nav-item { display: block; padding: 12px; color: var(--text-color); text-decoration: none; border-radius: 10px; font-weight: 600; font-size: 13px; background: white; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.02); transition: all 0.2s; }
+.nav-item:hover, .nav-item.active { background-color: var(--accent-color); color: white; }
+.btn-logout { background-color: #c86b59 !important; color: white !important; margin-top: auto; }
+
+/* Komponen Topbar */
+.topbar { height: 80px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; }
+.topbar h2 { font-size: 28px; color: var(--accent-dark); font-weight: 800; }
+.search-bar input { padding: 10px 20px; border-radius: 20px; border: none; width: 300px; outline: none; background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.03); }
+
+/* Layout Grid Dashboard (Sesuai Sketsa Gambar) */
+.grid-container { display: grid; grid-template-columns: 2fr 1fr; gap: 25px; margin-bottom: 25px; }
+.grid-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+/* Kartu Komponen Konten */
+.card-ui { background-color: var(--card-bg); border-radius: 20px; padding: 25px; color: white; min-height: 160px; }
+.card-ui-white { background: white; border-radius: 20px; padding: 25px; color: var(--text-color); box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
+.card-large { background-color: var(--card-light); border-radius: 20px; padding: 30px; min-height: 260px; grid-column: span 1; }
+.card-tall { background-color: var(--card-tall); border-radius: 20px; padding: 30px; color: white; grid-row: span 2; }
+
+/* Tabel & Form Data */
+table { width: 100%; border-collapse: collapse; margin-top: 15px; background: white; border-radius: 12px; overflow: hidden; }
+th, td { padding: 14px 18px; text-align: left; font-size: 14px; }
+th { background-color: var(--accent-dark); color: white; font-weight: 600; }
+td { border-bottom: 1px solid #eef0ea; color: var(--text-color); }
+tr:last-child td { border: none; }
+.form-control { width: 100%; padding: 11px 15px; border: 1px solid #ddd; border-radius: 8px; margin-top: 6px; margin-bottom: 15px; outline: none; font-size: 14px; }
+.btn-block { background: var(--accent-dark); color: white; padding: 11px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; transition: 0.2s; }
+.btn-block:hover { background: var(--text-color); }
+.badge { padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: bold; text-transform: uppercase; color: white; }
+.badge-admin { background: var(--accent-dark); }
+.badge-user { background: var(--accent-color); }
